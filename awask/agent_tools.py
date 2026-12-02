@@ -727,10 +727,10 @@ def start_credential_ask(
 
     notified = None
     if created:
-        from awask.notify import notify
+        from awask.delivery import deliver_on_raise
 
         _relay_card_if_configured(card)
-        notified = notify(card, store)
+        notified = deliver_on_raise(card, store)
     shown = ensure_prompt(card, notified)
     out: dict[str, Any] = {
         "ok": shown.shown, "present": False, "card_id": card.id, "joined": not created,
